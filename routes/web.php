@@ -115,6 +115,31 @@ Route::middleware([
             ProposalController::class,
             'index'
         ])->name('proposal.index');
+
+        Route::get('/proposal/{periodeSkema}/create', [
+            ProposalController::class,
+            'create'
+        ])->name('proposal.create');
+
+        Route::post('/proposal/{periodeSkema}', [
+            ProposalController::class,
+            'store'
+        ])->name('proposal.store');
+
+        Route::get('/proposal/{proposal}/edit', [
+            ProposalController::class,
+            'edit'
+        ])->name('proposal.edit');
+
+        Route::put('/proposal/{proposal}', [
+            ProposalController::class,
+            'update'
+        ])->name('proposal.update');
+
+        Route::get('/proposal/{proposal}', [
+            ProposalController::class,
+            'show'
+        ])->name('proposal.show');
     });
 
 Route::middleware([

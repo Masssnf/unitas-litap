@@ -45,4 +45,9 @@ class Dosen extends Model
     {
         return $this->hasOne(User::class, 'dosen_id');
     }
+
+    public function proposalSebagaiKetua(): HasMany
+    {
+        return $this->hasMany(Proposal::class, 'ketua_dosen_id');
+    }
 }

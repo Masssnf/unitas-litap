@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class PeriodeSkema extends Model
 {
@@ -37,5 +38,10 @@ class PeriodeSkema extends Model
     public function skema(): BelongsTo
     {
         return $this->belongsTo(Skema::class, 'skema_id');
+    }
+
+    public function proposal(): HasMany
+    {
+        return $this->hasMany(Proposal::class, 'periode_skema_id');
     }
 }
